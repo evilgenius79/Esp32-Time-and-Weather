@@ -3,7 +3,12 @@
 Time and outside temperature on eight MAX7219 8×8 LED modules (two rows of
 four), plus a weather icon on an 8×8 WS2812 RGB panel above them.
 
-![case](../docs/matrix_case_preview.png)
+<p align="center">
+  <img src="../docs/renders/matrix_front.png" width="49%" alt="front">
+  <img src="../docs/renders/matrix_back.png" width="49%" alt="back">
+</p>
+
+![case parts](../docs/matrix_case_preview.png)
 
 ## Hardware
 

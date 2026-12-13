@@ -10,8 +10,10 @@ built on ESP32 boards with 3D-printed cases. Weather comes from
 | [**Knob weather**](knob-weather/) | Elecrow CrowPanel 1.28" round rotary display (ESP32-S3) | Firmware compiles; holder ready to print; not yet tested on hardware |
 | [**CYD version**](cyd/) | "Cheap Yellow Display" 2.8" / 3.5" ESP32 boards | Design mockups only |
 
-![matrix clock case](docs/matrix_case_preview.png)
-![knob weather screens](docs/knob_screens.png)
+<p align="center">
+  <img src="docs/renders/matrix_front.png" width="49%" alt="Matrix clock render">
+  <img src="docs/renders/knob_front.png" width="49%" alt="Knob weather render">
+</p>
 
 ## Shared features
 
@@ -36,8 +38,15 @@ knob-weather/
   holder/                     45° desk holder STLs + parametric generator
 cyd/
   mockups/                    screen and case concepts for the CYD boards
-docs/                         preview images
+docs/                         preview images and 3D renders
+tools/                        scripts that make the 3D renders
 ```
 
 Both case generators are Python (`pip install manifold3d trimesh`); run them
 to regenerate the STLs after changing the measurements at the top.
+
+The renders in `docs/renders/` come from `tools/render_matrix.py` and
+`tools/render_knob.py`. They use the generators' own geometry, the real display
+content (the matrix shows the clock's font and icon bitmaps; the knob's screen is
+the firmware's actual drawing output), and run headless with
+`pip install pyrender pillow "PyOpenGL>=3.1.7"`.

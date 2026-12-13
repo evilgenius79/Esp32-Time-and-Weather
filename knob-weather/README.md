@@ -4,6 +4,11 @@ A weather clock for the **Elecrow CrowPanel 1.28" HMI ESP32 Rotary Display**
 (ESP32-S3R8, 240×240 round GC9A01 screen, rotary knob, 5 WS2812 LEDs), plus a
 3D-printable enclosed desk holder that sits it at 45°.
 
+<p align="center">
+  <img src="../docs/renders/knob_front.png" width="49%" alt="front">
+  <img src="../docs/renders/knob_side.png" width="49%" alt="side">
+</p>
+
 ![screens](../docs/knob_screens.png)
 
 ## What it does
@@ -51,6 +56,7 @@ RST 14, backlight GPIO46, encoder A 45 / B 42 / push 41, WS2812 on GPIO48).
 ## Holder
 
 ![holder](../docs/knob_holder_preview.png)
+![back](../docs/renders/knob_back.png)
 
 `holder/crow_holder_body.stl` and `holder/crow_holder_plate.stl`
 
