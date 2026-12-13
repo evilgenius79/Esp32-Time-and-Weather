@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3.5 inch screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 480px; height: 320px; box-sizing: border-box; background: #0E1014; color: #E9ECF2; font-family: 'Space Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9AA3B2; letter-spacing: 0.04em">
+<span>THURSDAY, DEC 10</span><span>RUSHVILLE, IN</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="font-size: 88px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: {{accent}}">4:45<span style="font-size: 22px; font-weight: 500; color: #9AA3B2; margin-left: 6px; letter-spacing: 0">PM</span></div>
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="60" height="52" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 36h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 36z" fill="#C9D2E0"></path><path d="M22 42l-3 8M34 42l-3 8M46 42l-3 8" stroke="#5AA9FF" stroke-width="3" stroke-linecap="round"></path></svg>
+<div>
+<div style="font-size: 40px; font-weight: 600; line-height: 1">47°</div>
+<div style="font-size: 11px; color: #9AA3B2; margin-top: 4px">Light rain · H 52° L 38°</div>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ hours }}" as="h" hint-placeholder-count="6">
+<div style="background: #181B22; border-radius: 8px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-size: 11px; color: #9AA3B2">{{ h.t }}</span>
+<sc-if value="{{ h.rain }}" hint-placeholder-val="{{ true }}"><svg width="26" height="22" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 36h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 36z" fill="#C9D2E0"></path><path d="M22 42l-3 8M34 42l-3 8M46 42l-3 8" stroke="#5AA9FF" stroke-width="4" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ h.cloud }}" hint-placeholder-val="{{ false }}"><svg width="26" height="22" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 40h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 40z" fill="#C9D2E0"></path></svg></sc-if>
+<sc-if value="{{ h.moon }}" hint-placeholder-val="{{ false }}"><svg width="26" height="22" viewBox="0 0 64 56" aria-hidden="true"><path d="M40 8a20 20 0 1 0 14 34A16 16 0 0 1 40 8z" fill="#F4D58D"></path></svg></sc-if>
+<span style="font-size: 14px; font-weight: 600">{{ h.temp }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto">
+<div style="background: #181B22; border-radius: 8px; padding: 7px 10px"><div style="font-size: 10px; color: #8A93A3; letter-spacing: 0.06em">INDOOR</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">71° · 38%</div></div>
+<div style="background: #181B22; border-radius: 8px; padding: 7px 10px"><div style="font-size: 10px; color: #8A93A3; letter-spacing: 0.06em">PRESSURE</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">29.92 inHg</div></div>
+<div style="background: #181B22; border-radius: 8px; padding: 7px 10px"><div style="font-size: 10px; color: #8A93A3; letter-spacing: 0.06em">WIND</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">7 mph NW</div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAir }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; padding: 14px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 16px; font-weight: 600">Indoor air</span>
+<span style="font-size: 12px; color: #9AA3B2">4:45 PM · outside 47°</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex-grow: 1">
+<div style="background: #181B22; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 11px; color: #8A93A3; letter-spacing: 0.06em">TEMPERATURE</span>
+<span style="font-size: 38px; font-weight: 600; line-height: 1">71.4°</span>
+<span style="font-size: 11px; color: #9AA3B2">BME280</span>
+</div>
+<div style="background: #181B22; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 11px; color: #8A93A3; letter-spacing: 0.06em">HUMIDITY</span>
+<span style="font-size: 38px; font-weight: 600; line-height: 1">38%</span>
+<span style="font-size: 11px; color: #9AA3B2">BME280</span>
+</div>
+<div style="background: #181B22; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; color: #8A93A3; letter-spacing: 0.06em">VOC INDEX</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 30px; font-weight: 600; line-height: 1">96</span><span style="font-size: 12px; color: #7CE0A8">Normal</span></div>
+<div style="height: 6px; border-radius: 3px; background: #2A2F3A"><div style="width: 19%; height: 6px; border-radius: 3px; background: #7CE0A8"></div></div>
+</div>
+<div style="background: #181B22; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; color: #8A93A3; letter-spacing: 0.06em">NOX INDEX</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 30px; font-weight: 600; line-height: 1">1</span><span style="font-size: 12px; color: #7CE0A8">Clean</span></div>
+<div style="height: 6px; border-radius: 3px; background: #2A2F3A"><div style="width: 3%; height: 6px; border-radius: 3px; background: #7CE0A8"></div></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["home","air"],"default":"home"},"accent":{"editor":"color","options":["#FFB547","#7CE0A8","#5AA9FF","#F2F4F8"],"default":"#FFB547"},"$preview":{"width":480,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.props.variant ?? 'home';
+    return {
+      accent: this.props.accent ?? '#FFB547',
+      isHome: v === 'home',
+      isAir: v === 'air',
+      hours: [
+        { t: '5 PM', temp: '46°', rain: true, cloud: false, moon: false },
+        { t: '6 PM', temp: '44°', rain: true, cloud: false, moon: false },
+        { t: '7 PM', temp: '42°', rain: false, cloud: true, moon: false },
+        { t: '8 PM', temp: '41°', rain: false, cloud: true, moon: false },
+        { t: '9 PM', temp: '40°', rain: false, cloud: false, moon: true },
+        { t: '10 PM', temp: '39°', rain: false, cloud: false, moon: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

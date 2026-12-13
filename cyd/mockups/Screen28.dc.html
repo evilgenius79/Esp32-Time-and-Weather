@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2.8 inch screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 320px; height: 240px; box-sizing: border-box; background: #0E1014; color: #E9ECF2; font-family: 'Space Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #9AA3B2; letter-spacing: 0.04em">
+<span>RUSHVILLE, IN</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.5a10 10 0 0 1 14 0M3.5 7a6.5 6.5 0 0 1 9 0M6 9.4a3 3 0 0 1 4 0" fill="none" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"></path><circle cx="8" cy="11" r="0.9" fill="#9AA3B2"></circle></svg>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 6px">
+<div>
+<div style="font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: {{accent}}">4:45<span style="font-size: 18px; font-weight: 500; margin-left: 4px; color: #9AA3B2; letter-spacing: 0">PM</span></div>
+<div style="font-size: 13px; color: #C3C9D4; margin-top: 6px">Thursday, Dec 10</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<svg width="64" height="56" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 36h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 36z" fill="#C9D2E0"></path><path d="M22 42l-3 8M34 42l-3 8M46 42l-3 8" stroke="#5AA9FF" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="font-size: 30px; font-weight: 600; line-height: 1; margin-top: 2px">47°</div>
+<div style="font-size: 11px; color: #9AA3B2; margin-top: 4px">Light rain</div>
+</div>
+</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<div style="background: #181B22; border-radius: 8px; padding: 7px 8px"><div style="font-size: 9px; color: #8A93A3; letter-spacing: 0.06em">HIGH / LOW</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">52° <span style="color: #8A93A3; font-weight: 500">38°</span></div></div>
+<div style="background: #181B22; border-radius: 8px; padding: 7px 8px"><div style="font-size: 9px; color: #8A93A3; letter-spacing: 0.06em">HUMIDITY</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">81%</div></div>
+<div style="background: #181B22; border-radius: 8px; padding: 7px 8px"><div style="font-size: 9px; color: #8A93A3; letter-spacing: 0.06em">WIND</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">7 mph</div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isForecast }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 13px; font-weight: 600">Next 5 hours</span>
+<span style="font-size: 11px; color: #9AA3B2">4:45 PM · 47°</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px">
+<sc-for list="{{ hours }}" as="h" hint-placeholder-count="5">
+<div style="background: #181B22; border-radius: 10px; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 11px; color: #9AA3B2">{{ h.t }}</span>
+<sc-if value="{{ h.rain }}" hint-placeholder-val="{{ true }}"><svg width="30" height="26" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 36h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 36z" fill="#C9D2E0"></path><path d="M22 42l-3 8M34 42l-3 8M46 42l-3 8" stroke="#5AA9FF" stroke-width="4" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ h.cloud }}" hint-placeholder-val="{{ false }}"><svg width="30" height="26" viewBox="0 0 64 56" aria-hidden="true"><path d="M18 40h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3A12 12 0 0 0 18 40z" fill="#C9D2E0"></path></svg></sc-if>
+<sc-if value="{{ h.moon }}" hint-placeholder-val="{{ false }}"><svg width="30" height="26" viewBox="0 0 64 56" aria-hidden="true"><path d="M40 8a20 20 0 1 0 14 34A16 16 0 0 1 40 8z" fill="#F4D58D"></path></svg></sc-if>
+<span style="font-size: 16px; font-weight: 600">{{ h.temp }}</span>
+<span style="font-size: 10px; color: #5AA9FF">{{ h.pop }}</span>
+</div>
+</sc-for>
+</div>
+<svg width="292" height="52" viewBox="0 0 292 52" style="margin-top: auto" aria-hidden="true"><polyline points="10,14 68,20 126,30 184,36 242,40 282,42" fill="none" stroke="{{accent}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline><line x1="0" y1="50" x2="292" y2="50" stroke="#2A2F3A" stroke-width="1"></line></svg>
+</div>
+</sc-if>
+
+<sc-if value="{{ isNight }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="font-size: 92px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: #8A1C14">11:20</div>
+<div style="font-size: 16px; color: #5E140F; margin-top: 10px; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 64 56" aria-hidden="true"><path d="M40 8a20 20 0 1 0 14 34A16 16 0 0 1 40 8z" fill="#5E140F"></path></svg>39° · clear</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["home","forecast","night"],"default":"home"},"accent":{"editor":"color","options":["#FFB547","#7CE0A8","#5AA9FF","#F2F4F8"],"default":"#FFB547"},"$preview":{"width":320,"height":240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.props.variant ?? 'home';
+    return {
+      accent: this.props.accent ?? '#FFB547',
+      isHome: v === 'home',
+      isForecast: v === 'forecast',
+      isNight: v === 'night',
+      hours: [
+        { t: '5 PM', temp: '46°', pop: '70%', rain: true, cloud: false, moon: false },
+        { t: '6 PM', temp: '44°', pop: '55%', rain: true, cloud: false, moon: false },
+        { t: '7 PM', temp: '42°', pop: '30%', rain: false, cloud: true, moon: false },
+        { t: '8 PM', temp: '41°', pop: '10%', rain: false, cloud: true, moon: false },
+        { t: '9 PM', temp: '40°', pop: '0%', rain: false, cloud: false, moon: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

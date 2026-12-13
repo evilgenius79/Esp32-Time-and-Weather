@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2.8 inch screen layouts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1700px; height: 700px; box-sizing: border-box; padding: 48px; background: #ECEAE6; font-family: 'Space Grotesk', system-ui, sans-serif; color: #1B1D22; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">2.8" screens · 320 × 240</h1>
+<span style="font-size: 14px; color: #6B6F78">Shown at 1.5× · tap anywhere to move to the next screen · sample data</span>
+</div>
+<div style="display: flex; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 480px; height: 360px; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 10px #050608, 0 20px 30px -16px rgba(0,0,0,0.5); margin: 10px">
+<div style="width: 320px; height: 240px; transform: scale(1.5); transform-origin: top left">
+<dc-import name="Screen28" variant="home" accent="{{accent}}" hint-size="320px,240px"></dc-import>
+</div>
+</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 6px">Home</div>
+<div style="font-size: 13px; color: #4A4E57; max-width: 480px">Time, date, current conditions, today's high and low, humidity and wind.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 480px; height: 360px; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 10px #050608, 0 20px 30px -16px rgba(0,0,0,0.5); margin: 10px">
+<div style="width: 320px; height: 240px; transform: scale(1.5); transform-origin: top left">
+<dc-import name="Screen28" variant="forecast" accent="{{accent}}" hint-size="320px,240px"></dc-import>
+</div>
+</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 6px">Forecast</div>
+<div style="font-size: 13px; color: #4A4E57; max-width: 480px">The next five hours, with chance of rain and a temperature trend line.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 480px; height: 360px; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 10px #050608, 0 20px 30px -16px rgba(0,0,0,0.5); margin: 10px">
+<div style="width: 320px; height: 240px; transform: scale(1.5); transform-origin: top left">
+<dc-import name="Screen28" variant="night" accent="{{accent}}" hint-size="320px,240px"></dc-import>
+</div>
+</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 6px">Night</div>
+<div style="font-size: 13px; color: #4A4E57; max-width: 480px">Switches on when the board's light sensor sees a dark room: dim red digits and the backlight turned right down.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","options":["#FFB547","#7CE0A8","#5AA9FF","#F2F4F8"],"default":"#FFB547"},"$preview":{"width":1700,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FFB547' };
+  }
+}
+</script>
+</body>
+</html>

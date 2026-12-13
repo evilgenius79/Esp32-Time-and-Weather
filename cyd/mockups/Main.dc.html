@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedge case with 2.8 inch CYD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 780px; box-sizing: border-box; padding: 56px 64px; background: #ECEAE6; font-family: 'Space Grotesk', system-ui, sans-serif; color: #1B1D22; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div>
+<div style="font-size: 13px; letter-spacing: 0.12em; color: #6B6F78">CONCEPT A · 2.8" CYD</div>
+<h1 style="margin: 6px 0 0; font-size: 44px; font-weight: 700; letter-spacing: -0.02em">The Wedge</h1>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 15px; line-height: 1.5; color: #4A4E57">A one-piece desk wedge that tilts the screen back 15° toward you. The board drops in from the back; a snap-on lid holds it, with the USB lead out the rear.</p>
+</div>
+
+<div style="display: flex; gap: 48px; align-items: center; flex-grow: 1">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 520px; height: 400px; box-sizing: border-box; background: {{caseColor}}; border-radius: 34px; padding: 30px 40px 40px; display: flex; flex-direction: column; align-items: center; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.18), inset 0 2px 0 rgba(255,255,255,0.25), 0 30px 40px -20px rgba(0,0,0,0.45)">
+<div style="width: 440px; height: 330px; box-sizing: border-box; background: #050608; border-radius: 14px; padding: 15px 20px; box-shadow: inset 0 3px 8px rgba(0,0,0,0.8)">
+<div style="width: 400px; height: 300px; overflow: hidden; border-radius: 3px">
+<div style="width: 320px; height: 240px; transform: scale(1.25); transform-origin: top left">
+<dc-import name="Screen28" variant="home" accent="{{accent}}" hint-size="320px,240px"></dc-import>
+</div>
+</div>
+</div>
+</div>
+<span style="font-size: 13px; color: #6B6F78">Front · screen shown at 1.25× actual size</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div style="position: relative; width: 300px; height: 300px">
+<div style="position: absolute; left: 40px; bottom: 20px; width: 220px; height: 250px; background: {{caseColor}}; clip-path: polygon(0% 100%, 100% 100%, 100% 26%, 30% 0%); box-shadow: inset -8px 0 0 rgba(0,0,0,0.15)"></div>
+<div style="position: absolute; left: 40px; bottom: 20px; width: 70px; height: 250px; background: rgba(0,0,0,0.18); clip-path: polygon(0% 100%, 14% 100%, 100% 0%, 100% 0%)"></div>
+<div style="position: absolute; right: 30px; bottom: 60px; width: 18px; height: 12px; border-radius: 3px; background: #1B1D22"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 10px; height: 2px; background: #B9B5AE"></div>
+</div>
+<span style="font-size: 13px; color: #6B6F78">Side · 15° tilt, USB out the back</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 200px">
+<div style="font-size: 12px; letter-spacing: 0.1em; color: #6B6F78">PRINT NOTES</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2D3038">Prints face-down with no supports; the bezel is the first layers, so it comes out smooth.</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2D3038">Board sits on four standoffs; the lid clips in.</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2D3038">Tap the screen to cycle home, forecast and night mode.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"caseColor":{"editor":"color","options":["#C8281E","#1F2228","#E8E4DC","#2F6F5E"],"default":"#C8281E"},"accent":{"editor":"color","options":["#FFB547","#7CE0A8","#5AA9FF","#F2F4F8"],"default":"#FFB547"},"$preview":{"width":1280,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      caseColor: this.props.caseColor ?? '#C8281E',
+      accent: this.props.accent ?? '#FFB547'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+device_model.stl
+_asm_*.stl
+build/

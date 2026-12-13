@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3.5 inch screen layouts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1640px; height: 820px; box-sizing: border-box; padding: 48px; background: #ECEAE6; font-family: 'Space Grotesk', system-ui, sans-serif; color: #1B1D22; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">3.5" screens · 480 × 320</h1>
+<span style="font-size: 14px; color: #6B6F78">Shown at 1.5× · room for indoor sensors on the Grove/I2C port · sample data</span>
+</div>
+<div style="display: flex; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 720px; height: 480px; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 10px #050608, 0 20px 30px -16px rgba(0,0,0,0.5); margin: 10px">
+<div style="width: 480px; height: 320px; transform: scale(1.5); transform-origin: top left">
+<dc-import name="Screen35" variant="home" accent="{{accent}}" hint-size="480px,320px"></dc-import>
+</div>
+</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 6px">Home</div>
+<div style="font-size: 13px; color: #4A4E57; max-width: 720px">Big time, outside conditions, six hours ahead, plus indoor temperature and humidity and pressure from a BME280.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 720px; height: 480px; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 10px #050608, 0 20px 30px -16px rgba(0,0,0,0.5); margin: 10px">
+<div style="width: 480px; height: 320px; transform: scale(1.5); transform-origin: top left">
+<dc-import name="Screen35" variant="air" accent="{{accent}}" hint-size="480px,320px"></dc-import>
+</div>
+</div>
+<div style="font-size: 16px; font-weight: 600; margin-top: 6px">Indoor air</div>
+<div style="font-size: 13px; color: #4A4E57; max-width: 720px">If one of your sensors turns out to be an SGP41, its VOC and NOx indexes get their own page.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","options":["#FFB547","#7CE0A8","#5AA9FF","#F2F4F8"],"default":"#FFB547"},"$preview":{"width":1640,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FFB547' };
+  }
+}
+</script>
+</body>
+</html>
